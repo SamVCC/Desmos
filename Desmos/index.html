@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Desmos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body, #canvas {
+      margin: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    body {
+      --bg: #ffffff;
+      --fg: #111111;
+      --grid: #e0e0e0;
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: 0.3s;
+    }
+    body.dark {
+      --bg: #0f1720;
+      --fg: #e6eef8;
+      --grid: #1e293b;
+    }
+    #toolbar {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+    }
+    button {
+      padding: 8px 12px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <button id="toggleTheme">Toggle Theme</button>
+    <button id="resetGraph">Reset</button>
+  </div>
+  <canvas id="canvas"></canvas>
+
+  <script src="assets/graph-lib.js"></script>
+  <script>
+    const body = document.body;
+    document.getElementById('toggleTheme').onclick = () => body.classList.toggle('dark');
+    document.getElementById('resetGraph').onclick = () => Graph.reset();
+    Graph.init(document.getElementById('canvas'));
+  </script>
+</body>
+</html>
